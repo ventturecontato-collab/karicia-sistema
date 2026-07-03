@@ -1,0 +1,10 @@
+project_id = "upbrkzmaasxjgzsejawp"
+
+[functions.process-notifications]
+verify_jwt = true
+
+[functions.process-payment-alerts]
+verify_jwt = true
+
+[functions.manage-clinic-user]
+verify_jwt = true

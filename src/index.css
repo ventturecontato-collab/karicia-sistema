@@ -1,0 +1,224 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap');
+
+@layer base {
+  :root {
+    /* Surfaces (off-white limpo com leve hint frio, ref imagem 2) */
+    --background: 220 20% 98%;
+    --foreground: 222 47% 11%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 222 47% 11%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 222 47% 11%;
+
+    /* Royal/cobalt blue vibrante — referencia imagem 2 (Deal History card) */
+    --primary: 228 90% 56%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 220 30% 96%;
+    --secondary-foreground: 222 47% 14%;
+
+    --muted: 220 18% 96%;
+    --muted-foreground: 220 12% 46%;
+
+    --accent: 228 80% 96%;
+    --accent-foreground: 228 90% 40%;
+
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 220 15% 91%;
+    --input: 220 15% 91%;
+    --ring: 228 90% 60%;
+
+    --radius: 0.875rem;
+
+    --sidebar-background: 228 70% 22%;
+    --sidebar-foreground: 220 15% 92%;
+    --sidebar-primary: 228 90% 65%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 228 50% 30%;
+    --sidebar-accent-foreground: 220 15% 95%;
+    --sidebar-border: 228 40% 28%;
+    --sidebar-ring: 228 90% 65%;
+
+    --success: 152 55% 40%;
+    --success-foreground: 0 0% 100%;
+    --warning: 38 88% 50%;
+    --warning-foreground: 0 0% 100%;
+    --info: 228 90% 56%;
+    --info-foreground: 0 0% 100%;
+
+    /* Pastel callouts — referencia imagem 3 (cards "Requires immediate attention", "System notifications", "Completed appointments") */
+    --pastel-lavender: 254 80% 92%;
+    --pastel-lavender-fg: 254 50% 35%;
+    --pastel-sky: 210 90% 92%;
+    --pastel-sky-fg: 215 70% 40%;
+    --pastel-peach: 24 95% 92%;
+    --pastel-peach-fg: 18 70% 45%;
+    --pastel-mint: 152 60% 92%;
+    --pastel-mint-fg: 152 55% 30%;
+
+    /* Acento dourado restrito */
+    --gold: 38 65% 55%;
+    --gold-soft: 38 70% 92%;
+
+    --chart-1: 228 90% 56%;
+    --chart-2: 228 70% 40%;
+    --chart-3: 38 88% 55%;
+    --chart-4: 152 55% 42%;
+    --chart-5: 0 72% 51%;
+  }
+
+  .dark {
+    --background: 222 35% 8%;
+    --foreground: 220 15% 95%;
+
+    --card: 222 30% 11%;
+    --card-foreground: 220 15% 95%;
+
+    --popover: 222 30% 11%;
+    --popover-foreground: 220 15% 95%;
+
+    --primary: 228 90% 65%;
+    --primary-foreground: 222 35% 8%;
+
+    --secondary: 222 25% 18%;
+    --secondary-foreground: 220 15% 95%;
+
+    --muted: 222 20% 15%;
+    --muted-foreground: 220 12% 60%;
+
+    --accent: 228 50% 22%;
+    --accent-foreground: 228 90% 80%;
+
+    --destructive: 0 62% 50%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 222 20% 20%;
+    --input: 222 20% 20%;
+    --ring: 228 90% 65%;
+
+    --sidebar-background: 222 38% 7%;
+    --sidebar-foreground: 220 15% 80%;
+    --sidebar-primary: 228 90% 65%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 222 25% 14%;
+    --sidebar-accent-foreground: 220 15% 85%;
+    --sidebar-border: 222 20% 14%;
+    --sidebar-ring: 228 90% 65%;
+
+    --success: 152 50% 48%;
+    --success-foreground: 0 0% 100%;
+    --warning: 38 80% 58%;
+    --warning-foreground: 0 0% 100%;
+    --info: 228 90% 65%;
+    --info-foreground: 0 0% 100%;
+
+    --pastel-lavender: 254 30% 25%;
+    --pastel-lavender-fg: 254 80% 85%;
+    --pastel-sky: 210 30% 22%;
+    --pastel-sky-fg: 215 80% 80%;
+    --pastel-peach: 24 30% 22%;
+    --pastel-peach-fg: 18 80% 80%;
+    --pastel-mint: 152 30% 20%;
+    --pastel-mint-fg: 152 70% 80%;
+
+    --gold: 38 60% 60%;
+    --gold-soft: 38 30% 22%;
+
+    --chart-1: 228 90% 65%;
+    --chart-2: 228 50% 50%;
+    --chart-3: 38 80% 60%;
+    --chart-4: 152 50% 50%;
+    --chart-5: 0 62% 55%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-feature-settings: "rlig" 1, "calt" 1, "ss01" 1;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Poppins', system-ui, sans-serif;
+    letter-spacing: -0.015em;
+  }
+}
+
+@layer components {
+  /* === Hierarquia tipografica unificada === */
+  .heading-page {
+    @apply font-display text-2xl font-bold tracking-tight text-foreground;
+  }
+  .subheading-page {
+    @apply text-sm text-muted-foreground;
+  }
+  .heading-section {
+    @apply font-display text-lg font-semibold tracking-tight text-foreground;
+  }
+  .heading-card {
+    @apply font-display text-base font-semibold tracking-tight text-foreground;
+  }
+  .label-eyebrow {
+    @apply text-[11px] font-medium uppercase tracking-[0.08em] text-muted-foreground;
+  }
+  .stat-value-xl {
+    @apply font-display text-3xl font-bold tracking-tight tabular-nums text-foreground;
+  }
+  .stat-value-lg {
+    @apply font-display text-xl font-bold tracking-tight tabular-nums text-foreground;
+  }
+  .body-default { @apply text-sm font-normal text-foreground; }
+  .body-muted { @apply text-sm text-muted-foreground; }
+
+  /* === Liquid glass surfaces === */
+  .surface-glass {
+    @apply bg-card/70 backdrop-blur-xl backdrop-saturate-150 border border-border/60;
+  }
+  .surface-glass-strong {
+    @apply bg-card/85 backdrop-blur-2xl backdrop-saturate-150 border border-border/50 shadow-sm;
+  }
+
+  /* === Soft fade backgrounds === */
+  .bg-fade-primary {
+    @apply bg-gradient-to-br from-primary/5 via-transparent to-accent/30;
+  }
+  .bg-fade-soft {
+    @apply bg-gradient-to-b from-background to-muted/40;
+  }
+
+  /* === Card premium (elevacao sutil + glass leve) === */
+  .card-premium {
+    @apply rounded-xl border border-border/60 bg-card/60 backdrop-blur-md
+           shadow-[0_1px_2px_0_rgb(0_0_0/0.03),0_8px_24px_-12px_rgb(0_0_0/0.08)]
+           transition-all duration-200
+           hover:shadow-[0_2px_4px_0_rgb(0_0_0/0.04),0_16px_32px_-12px_rgb(0_0_0/0.12)]
+           hover:border-border;
+  }
+
+  /* === Score Hot ring (acento dourado restrito) === */
+  .ring-hot {
+    @apply ring-2 ring-amber-400/70 ring-offset-2 ring-offset-background
+           shadow-[0_0_24px_-4px_rgb(251_191_36/0.5)];
+  }
+
+  /* === Pastel callout cards (referencia imagem 3) === */
+  .callout-card {
+    @apply rounded-2xl p-5 transition-all duration-200 hover:shadow-md;
+  }
+  .callout-lavender { @apply callout-card bg-pastel-lavender text-pastel-lavender-foreground; }
+  .callout-sky     { @apply callout-card bg-pastel-sky text-pastel-sky-foreground; }
+  .callout-peach   { @apply callout-card bg-pastel-peach text-pastel-peach-foreground; }
+  .callout-mint    { @apply callout-card bg-pastel-mint text-pastel-mint-foreground; }
+}
